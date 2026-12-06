@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Электро-ЗИП — СК Яхт Марин</title>
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+  <aside id="sidebar" class="sidebar"></aside>
+  <div class="main-wrapper">
+    <header id="topbar" class="topbar"></header>
+    <main class="content">
+      <div class="page-header">
+        <h1>Бортовой склад электро-ЗИП</h1>
+        <p class="muted">Предохранители ANL/Mega, луженый кабель, коннекторы NMEA 2000, реле и клеммы</p>
+      </div>
+      <section class="card">
+        <h2>Добавить позицию в электро-ЗИП</h2>
+        <form id="partForm" class="form-grid">
+          <input name="name" required placeholder="Наименование (напр. Предохранитель ANL 150A) *" />
+          <input name="spec" placeholder="Номинал / Сечение / Артикул" />
+          <input name="location" placeholder="Рундук / кейс на борту" />
+          <input name="qty" type="number" value="1" placeholder="В наличии" />
+          <input name="minQty" type="number" value="1" placeholder="Мин. остаток" />
+          <button type="submit" class="btn-primary">+ Добавить</button>
+        </form>
+      </section>
+      <section class="card table-wrap">
+        <table>
+          <thead>
+            <tr><th>Позиция</th><th>Номинал / Сечение</th><th>Место на борту</th><th>Остаток</th><th>Управление</th></tr>
+          </thead>
+          <tbody id="inventoryBody"></tbody>
+        </table>
+      </section>
+    </main>
+  </div>
+  <script src="js/storage.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/pages.js"></script>
+  <script>initLayout('inventory'); renderInventoryPage();</script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Энергосистема — СК Яхт Марин</title>
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+  <aside id="sidebar" class="sidebar"></aside>
+  <div class="main-wrapper">
+    <header id="topbar" class="topbar"></header>
+    <main class="content">
+      <div class="page-header">
+        <h1 id="dashYachtTitle">Паспорт энергосистемы</h1>
+        <p id="dashYachtMeta" class="muted"></p>
+      </div>
+      <div id="kpiContainer" class="kpi-grid"></div>
+      <div class="grid-2">
+        <section class="card">
+          <div class="flex-between">
+            <h2>График ревизий электрики</h2>
+            <a href="schedule.html" class="small blue">Все ревизии →</a>
+          </div>
+          <div id="dashSchedules"></div>
+        </section>
+        <section class="card">
+          <div class="flex-between">
+            <h2>Последние электромонтажные работы</h2>
+            <a href="journal.html" class="small blue">Весь журнал →</a>
+          </div>
+          <div id="dashRecentWorks"></div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <script src="js/storage.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/pages.js"></script>
+  <script>initLayout('dashboard'); renderDashboard();</script>
+</body>
+</html>

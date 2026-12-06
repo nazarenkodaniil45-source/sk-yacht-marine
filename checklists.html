@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Протоколы проверок — СК Яхт Марин</title>
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+  <aside id="sidebar" class="sidebar"></aside>
+  <div class="main-wrapper">
+    <header id="topbar" class="topbar"></header>
+    <main class="content">
+      <div class="page-header">
+        <h1>Протоколы электротехнических проверок</h1>
+        <p class="muted">Чек-листы приемки монтажа, диагностики утечек и зимней консервации АКБ</p>
+      </div>
+      <section class="card">
+        <h2>Добавить пункт протокола</h2>
+        <form id="checkForm" class="form-grid">
+          <input name="group" required placeholder="Раздел (напр. Диагностика энергосистемы)" />
+          <input name="text" required placeholder="Что проверить / замерить *" />
+          <button type="submit" class="btn-primary">+ Добавить пункт</button>
+        </form>
+      </section>
+      <div id="checklistContainer" class="grid-2"></div>
+    </main>
+  </div>
+  <script src="js/storage.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/pages.js"></script>
+  <script>initLayout('checklists'); renderChecklistsPage();</script>
+</body>
+</html>

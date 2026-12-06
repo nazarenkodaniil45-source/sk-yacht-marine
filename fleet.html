@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Схемы и борта — СК Яхт Марин</title>
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+  <aside id="sidebar" class="sidebar"></aside>
+  <div class="main-wrapper">
+    <header id="topbar" class="topbar"></header>
+    <main class="content">
+      <div class="page-header">
+        <h1>Электропаспорта яхт</h1>
+        <p class="muted">Конфигурация АКБ, инверторов, генераторов и солнечных контроллеров по каждому судну</p>
+      </div>
+      <div id="fleetGrid" class="grid-2"></div>
+      <section class="card">
+        <h2>Добавить борт в базу</h2>
+        <form id="addYachtForm" class="form-grid">
+          <input name="name" required placeholder="Название яхты (напр. SY Орион)" />
+          <input name="model" required placeholder="Модель и год (напр. Beneteau Oceanis 45)" />
+          <input name="systemVoltage" value="12V DC / 230V AC" placeholder="Бортовая сеть (12V / 24V)" />
+          <input name="serviceBank" placeholder="Сервисные АКБ (напр. LiFePO4 400Ач)" />
+          <input name="starterBank" placeholder="Стартерные и подрулевые АКБ" />
+          <input name="inverterCharger" placeholder="Инвертор / Зарядное (Victron / Mastervolt)" />
+          <input name="generator" placeholder="Генератор (модель и мощность)" />
+          <input name="solar" placeholder="Солнечные панели и MPPT" />
+          <input name="marina" placeholder="Марина базирования" />
+          <div class="span-full"><button type="submit" class="btn-primary">+ Добавить борт</button></div>
+        </form>
+      </section>
+    </main>
+  </div>
+  <script src="js/storage.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/pages.js"></script>
+  <script>initLayout('fleet'); renderFleetPage();</script>
+</body>
+</html>

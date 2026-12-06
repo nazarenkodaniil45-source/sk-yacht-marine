@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Журнал монтажа — СК Яхт Марин</title>
+  <link rel="stylesheet" href="css/main.css" />
+</head>
+<body>
+  <aside id="sidebar" class="sidebar"></aside>
+  <div class="main-wrapper">
+    <header id="topbar" class="topbar"></header>
+    <main class="content">
+      <div class="page-header flex-between" style="flex-wrap:wrap;">
+        <div>
+          <h1>Журнал электромонтажа и диагностики</h1>
+          <p class="muted">Учет работ по АКБ, береговому питанию, шинам NMEA 2000 и щитам</p>
+        </div>
+        <button onclick="exportJournalCSV()" class="btn-outline">⬇ Экспорт сметы в Excel (CSV)</button>
+      </div>
+      <section class="card">
+        <h2>Новая запись</h2>
+        <form id="journalForm" class="form-grid">
+          <input name="title" required placeholder="Наименование электроработ *" class="span-full" />
+          <select name="category">
+            <option value="АКБ и зарядка">АКБ и зарядка</option>
+            <option value="Береговое питание 220В">Береговое питание 220В</option>
+            <option value="Генераторы и инверторы">Генераторы и инверторы</option>
+            <option value="NMEA 2000 и навигация">NMEA 2000 и навигация</option>
+            <option value="Щиты, свет и трюм">Щиты, свет и трюм</option>
+            <option value="Подводная защита и заземление">Подводная защита и заземление</option>
+          </select>
+          <select name="voltage">
+            <option value="12V DC">12V DC</option>
+            <option value="24V DC">24V DC</option>
+            <option value="48V DC">48V DC</option>
+            <option value="230V AC">230V AC</option>
+            <option value="NMEA 2000 / Data">NMEA 2000 / Data</option>
+          </select>
+          <select name="status">
+            <option value="done">Выполнено</option>
+            <option value="plan">В плане</option>
+          </select>
+          <input id="workDateInput" name="date" type="date" required />
+          <input name="master" value="Даниил (Судовой электрик)" placeholder="Исполнитель" />
+          <input name="cost" type="number" placeholder="Стоимость (₽)" />
+          <input name="notes" placeholder="Сечения кабеля, номиналы предохранителей, артикулы" class="span-full" />
+          <div class="span-full"><button type="submit" class="btn-primary">+ Сохранить в журнал</button></div>
+        </form>
+      </section>
+      <section class="card">
+        <div class="flex-between" style="margin-bottom:16px;flex-wrap:wrap;">
+          <h2>Выполненные и плановые работы</h2>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <input id="searchWork" placeholder="Поиск по работам..." />
+            <select id="filterCat">
+              <option value="all">Все узлы</option>
+              <option value="АКБ и зарядка">АКБ и зарядка</option>
+              <option value="Береговое питание 220В">Береговое питание 220В</option>
+              <option value="Генераторы и инверторы">Генераторы и инверторы</option>
+              <option value="NMEA 2000 и навигация">NMEA 2000 и навигация</option>
+              <option value="Щиты, свет и трюм">Щиты, свет и трюм</option>
+              <option value="Подводная защита и заземление">Подводная защита и заземление</option>
+            </select>
+            <select id="filterSt">
+              <option value="all">Все статусы</option>
+              <option value="done">Выполнено</option>
+              <option value="plan">В плане</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr><th>Статус</th><th>Дата / Контур</th><th>Узел</th><th>Работы</th><th>Мастер</th><th>Сумма</th><th>Действия</th></tr>
+            </thead>
+            <tbody id="worksTableBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="js/storage.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/pages.js"></script>
+  <script>initLayout('journal'); renderJournalPage();</script>
+</body>
+</html>
